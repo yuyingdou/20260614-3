@@ -9,6 +9,7 @@ import {
   Trash2,
   PanelRightClose,
   PanelRightOpen,
+  Flame,
 } from "lucide-react";
 import { useAppStore } from "@/lib/store";
 import { fetchSessions, createSession, deleteSession, fetchSession, fetchSkills } from "@/lib/api";
@@ -110,22 +111,27 @@ export default function Sidebar() {
   return (
     <div className="w-[260px] bg-sidebar text-sidebar-fg flex flex-col h-full shrink-0 border-r border-sidebar-border">
       {/* Branding */}
-      <div className="px-4 py-3.5 flex items-center justify-between border-b border-sidebar-border">
-        <div className="flex items-center gap-2.5">
-          <div className="w-6 h-6 rounded-md bg-accent/20 flex items-center justify-center ring-1 ring-accent/30">
-            <span className="text-accent text-[10px] font-bold tracking-tight">AI</span>
+      <div className="px-4 py-3.5 border-b border-sidebar-border">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-2.5">
+            <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center shadow-sm shadow-amber-500/20">
+              <Flame className="w-4 h-4 text-white" />
+            </div>
+            <span className="text-base font-bold tracking-tight text-sidebar-fg">
+              Flint
+            </span>
           </div>
-          <span className="text-sm font-semibold tracking-tight text-sidebar-fg">
-            PM Workbench
-          </span>
+          <button
+            onClick={toggleSidebar}
+            className="text-sidebar-muted hover:text-sidebar-fg p-1 rounded-md hover:bg-sidebar-hover transition-all duration-200"
+            title="折叠侧栏"
+          >
+            <PanelRightClose className="w-3.5 h-3.5" />
+          </button>
         </div>
-        <button
-          onClick={toggleSidebar}
-          className="text-sidebar-muted hover:text-sidebar-fg p-1 rounded-md hover:bg-sidebar-hover transition-all duration-200"
-          title="折叠侧栏"
-        >
-          <PanelRightClose className="w-3.5 h-3.5" />
-        </button>
+        <p className="text-[10px] text-sidebar-muted mt-1.5 ml-[34px] leading-relaxed">
+          敲下第一簇火花，让产品的故事从灵感直到原型落地
+        </p>
       </div>
 
       {/* New Session */}

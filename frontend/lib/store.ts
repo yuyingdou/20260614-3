@@ -53,7 +53,7 @@ interface AppState {
   skills: SkillInfo[];
 
   // Work Panel
-  activePanelView: "source" | "prd-tree" | "insight" | "teardown" | "prototype" | "files" | null;
+  activePanelView: "source" | "prd-tree" | "insight" | "teardown" | "prototype" | "learning" | "cowriter" | "knowledge" | "files" | null;
   panelData: any;
 
   // Documents
@@ -82,7 +82,7 @@ interface AppState {
   setStreamingSkill: (skill: string | null) => void;
   stopStreaming: () => void;
   setSkills: (skills: SkillInfo[]) => void;
-  setActivePanel: (view: "source" | "prd-tree" | "insight" | "teardown" | "prototype" | "files" | null, data?: any) => void;
+  setActivePanel: (view: "source" | "prd-tree" | "insight" | "teardown" | "prototype" | "learning" | "cowriter" | "knowledge" | "files" | null, data?: any) => void;
   toggleSidebar: () => void;
   createLocalSession: () => string;
 }

@@ -7,8 +7,8 @@ import { Message, useAppStore } from "@/lib/store";
 import { renderContentWithSources } from "./SourceIndex";
 import MermaidRenderer, { parseMermaidSegments } from "./MermaidRenderer";
 import { cn } from "@/lib/utils";
-import { Bot, User, ExternalLink, Maximize2, Minimize2, Send, Check, AlertCircle } from "lucide-react";
-import { pushContentToFeishu } from "@/lib/api";
+import { Bot, User, ExternalLink, Maximize2, Minimize2, Send, Check, AlertCircle, FolderOpen } from "lucide-react";
+import { pushContentToFeishu, saveContentToFiles } from "@/lib/api";
 
 interface MessageBubbleProps {
   message: Message;
@@ -292,9 +292,12 @@ export default function MessageBubble({ message, isStreaming, fullWidth }: Messa
           <AssistantContent content={message.content} isStreaming={isStreaming} />
         )}
 
-        {/* ── Push-to-Feishu action bar (assistant messages only, not during streaming, not HTML reports) ── */}
+        {/* ── Action bars (save to files + push to feishu) ── */}
         {!isUser && !isStreaming && !isHtml && !isStreamingHtml && message.content.length > 50 && (
-          <PushToFeishuBar content={message.content} />
+          <div className="mt-2.5 pt-2.5 border-t border-border-thin/60 flex items-center gap-2">
+            <SaveToFilesBar content={message.content} />
+            <PushToFeishuBar content={message.content} />
+          </div>
         )}
       </div>
     </div>
@@ -328,7 +331,7 @@ function PushToFeishuBar({ content }: { content: string }) {
   };
 
   return (
-    <div className="mt-2.5 pt-2.5 border-t border-border-thin/60 flex items-center gap-2">
+    <>
       <button
         onClick={handlePush}
         disabled={status === "pushing"}
@@ -364,6 +367,57 @@ function PushToFeishuBar({ content }: { content: string }) {
       {status === "error" && (
         <span className="text-[10px] text-danger/70">推送失败，点击重试</span>
       )}
-    </div>
+    </>
+  );
+}
+
+/* ── Save-to-File-Manager inline action ── */
+
+function SaveToFilesBar({ content }: { content: string }) {
+  const [status, setStatus] = useState<"idle" | "saving" | "done" | "error">("idle");
+  const [filepath, setFilepath] = useState<string | null>(null);
+
+  const handleSave = async () => {
+    setStatus("saving");
+    setFilepath(null);
+    try {
+      const title = (content.match(/^# (.+)/m)?.[1]) || "学习笔记";
+      const result = await saveContentToFiles(content, title.slice(0, 50), "learning");
+      if (result.success) {
+        setFilepath(result.file_path || null);
+        setStatus("done");
+      } else {
+        setStatus("error");
+      }
+    } catch {
+      setStatus("error");
+    }
+  };
+
+  return (
+    <>
+      <button
+        onClick={handleSave}
+        disabled={status === "saving"}
+        className={cn(
+          "flex items-center gap-1 text-[11px] font-medium rounded-md px-2 py-1 transition-all duration-200",
+          status === "done"
+            ? "bg-success-bg text-success"
+            : "text-text-muted hover:text-accent hover:bg-accent-bg"
+        )}
+        title="保存到文件管理"
+      >
+        <FolderOpen className="w-3 h-3" />
+        {status === "saving" ? "保存中..." : status === "done" ? "已保存" : status === "error" ? "重试" : "保存到文件管理"}
+      </button>
+      {status === "error" && (
+        <span className="text-[10px] text-danger/70">保存失败</span>
+      )}
+      {filepath && status === "done" && (
+        <span className="text-[10px] text-text-muted truncate max-w-[120px]" title={filepath}>
+          {filepath.split("/").pop()}
+        </span>
+      )}
+    </>
   );
 }

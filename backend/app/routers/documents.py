@@ -39,6 +39,18 @@ CATEGORIES = {
         "description": "画书设计生成的HTML产品原型",
         "extensions": [".html"],
     },
+    "learning": {
+        "name": "加速学习",
+        "icon": "book-open",
+        "description": "48小时领域加速学习文档",
+        "extensions": [".md"],
+    },
+    "knowledge": {
+        "name": "知识库",
+        "icon": "brain",
+        "description": "Obsidian 原子知识库笔记",
+        "extensions": [".md"],
+    },
     "general": {
         "name": "其他文档",
         "icon": "folder",
@@ -203,6 +215,45 @@ async def delete_document(doc_id: str):
         return {"status": "deleted", "id": doc_id}
     except OSError as e:
         raise HTTPException(status_code=500, detail=f"Failed to delete: {e}")
+
+
+# ── Save Content to File Manager ───────────────────────────
+class SaveContentRequest(BaseModel):
+    content: str
+    filename: str = ""
+    category: str = "learning"  # learning / prd / insight / general
+    title: str = ""
+
+
+@router.post("/save-to-files")
+async def save_content_to_files(req: SaveContentRequest):
+    """Save arbitrary markdown content to the file manager."""
+    import uuid
+    cat_dir = os.path.join(settings.artifact_path, req.category)
+    os.makedirs(cat_dir, exist_ok=True)
+
+    safe_title = req.title or req.filename or f"文档_{datetime.now().strftime('%Y%m%d_%H%M')}"
+    safe_name = safe_title.replace("/", "_").replace("\\", "_")[:50]
+    filename = f"{safe_name}.md" if not safe_name.endswith(".md") else safe_name
+
+    filepath = os.path.join(cat_dir, filename)
+    # Avoid overwriting: append number if file exists
+    base, ext = os.path.splitext(filename)
+    counter = 1
+    while os.path.exists(filepath):
+        filepath = os.path.join(cat_dir, f"{base}_{counter}{ext}")
+        counter += 1
+
+    with open(filepath, "w", encoding="utf-8") as f:
+        f.write(req.content)
+
+    relpath = os.path.relpath(filepath, settings.artifact_path).replace("\\", "/")
+    return {
+        "success": True,
+        "file_path": relpath,
+        "filename": os.path.basename(filepath),
+        "message": f"已保存到文件管理: {relpath}",
+    }
 
 
 # ── Feishu Push ──────────────────────────────────────────

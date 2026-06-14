@@ -90,7 +90,14 @@ export default function ChatInput() {
           onToken: (text) => { appendStreamContent(text); },
           onToolStart: (msg) => { appendStreamContent(msg + "\n"); },
           onToolProgress: (msg) => { appendStreamContent(msg + "\n"); },
-          onToolResult: (_data) => {},
+          onToolResult: (data) => {
+            try {
+              const d = typeof data === "string" ? JSON.parse(data) : data;
+              if (d.action === "domain_map_saved" || d.action === "layer_saved" || d.action === "prototype_saved") {
+                appendStreamContent(`\n\n✅ **${d.message || "已保存到文件管理"}**  \`${d.file_path || ""}\`\n`);
+              }
+            } catch { /* ignore */ }
+          },
           onSkillStart: (skillName) => {
             setStreamingSkill(skillName);
             appendStreamContent(`🔧 正在运行 **${skillName}**...\n\n`);
@@ -169,7 +176,14 @@ export default function ChatInput() {
           onToken: (text) => { appendStreamContent(text); },
           onToolStart: (msg) => { appendStreamContent(msg + "\n"); },
           onToolProgress: (msg) => { appendStreamContent(msg + "\n"); },
-          onToolResult: (_data) => {},
+          onToolResult: (data) => {
+            try {
+              const d = typeof data === "string" ? JSON.parse(data) : data;
+              if (d.action === "domain_map_saved" || d.action === "layer_saved" || d.action === "prototype_saved") {
+                appendStreamContent(`\n\n✅ **${d.message || "已保存到文件管理"}**  \`${d.file_path || ""}\`\n`);
+              }
+            } catch { /* ignore */ }
+          },
           onSkillStart: (skillName) => {
             setStreamingSkill(skillName);
             appendStreamContent(`🔧 正在运行 **${skillName}**...\n\n`);

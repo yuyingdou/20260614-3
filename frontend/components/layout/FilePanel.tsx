@@ -33,6 +33,8 @@ const CATEGORY_ICONS: Record<string, string> = {
   insight: "📊",
   teardown: "🔍",
   prototype: "🎨",
+  learning: "📖",
+  knowledge: "🧠",
   general: "📁",
 };
 

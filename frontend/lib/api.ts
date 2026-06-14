@@ -264,6 +264,21 @@ export async function pushDocumentToFeishu(docId: string): Promise<{ success: bo
   return res.json();
 }
 
+// ── Save to File Manager ────────────────────────────────
+export async function saveContentToFiles(
+  content: string,
+  filename: string = "",
+  category: string = "learning"
+): Promise<{ success: boolean; file_path?: string; filename?: string; message?: string }> {
+  const res = await fetch(`${API_BASE}/api/documents/save-to-files`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ content, filename, category }),
+  });
+  if (!res.ok) throw new Error("Save failed");
+  return res.json();
+}
+
 // ── File Upload ──────────────────────────────────────────
 export async function uploadFile(file: File): Promise<any> {
   const formData = new FormData();

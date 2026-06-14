@@ -1,6 +1,6 @@
 "use client";
 
-import { Pickaxe, FileText, Sparkles, Search, Palette } from "lucide-react";
+import { Pickaxe, FileText, Sparkles, Search, Palette, BookOpen, PenLine, Brain } from "lucide-react";
 import { useAppStore, SkillInfo } from "@/lib/store";
 import { cn } from "@/lib/utils";
 
@@ -10,6 +10,9 @@ const ICON_MAP: Record<string, React.ReactNode> = {
   sparkles: <Sparkles className="w-3 h-3" />,
   search: <Search className="w-3 h-3" />,
   palette: <Palette className="w-3 h-3" />,
+  "book-open": <BookOpen className="w-3 h-3" />,
+  "pen-line": <PenLine className="w-3 h-3" />,
+  "brain": <Brain className="w-3 h-3" />,
 };
 
 const SKILL_HINTS: Record<string, string> = {
@@ -17,6 +20,9 @@ const SKILL_HINTS: Record<string, string> = {
   "prd-writer": "写PRD",
   "product-teardown": "拆解产品",
   "huashu-design": "生成原型",
+  "accelerated-learning": "加速学习",
+  "article-cowriter": "写长文",
+  "obsidian-knowledge-saver": "沉淀笔记",
 };
 
 const DEFAULT_SKILLS: SkillInfo[] = [
@@ -47,6 +53,27 @@ const DEFAULT_SKILLS: SkillInfo[] = [
     description: "从PRD文档生成高保真HTML产品原型",
     triggers: ["原型", "设计"],
     icon: "palette",
+  },
+  {
+    name: "accelerated-learning",
+    display_name: "48H加速学习",
+    description: "三个关键问题快速建立领域认知全景图",
+    triggers: ["搞懂", "速成"],
+    icon: "book-open",
+  },
+  {
+    name: "article-cowriter",
+    display_name: "长文共创",
+    description: "分步共创模式，陪用户一步步写出一篇干货长文",
+    triggers: ["写文章", "稿子"],
+    icon: "pen-line",
+  },
+  {
+    name: "obsidian-knowledge-saver",
+    display_name: "知识库沉淀",
+    description: "Obsidian原子知识库管理——从对话中提炼原子笔记、消化素材、维护知识库健康",
+    triggers: ["沉淀", "知识库"],
+    icon: "brain",
   },
 ];
 

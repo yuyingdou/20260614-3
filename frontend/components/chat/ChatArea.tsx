@@ -33,10 +33,13 @@ export default function ChatArea() {
             </div>
 
             <h2 className="text-xl font-bold text-text-primary mb-1 tracking-tight">
-              AI 产品经理工作台
+              Flint
             </h2>
-            <p className="text-sm text-text-muted mb-10 leading-relaxed">
-              从灵感发现到 PRD 生成，覆盖产品经理完整工作流
+            <p className="text-sm text-text-muted mb-1 leading-relaxed">
+              AI 产品经理工作台
+            </p>
+            <p className="text-xs text-text-muted/60 mb-10 italic">
+              敲下第一簇火花，让产品的故事从灵感直到原型落地
             </p>
 
             {/* Feature cards */}
